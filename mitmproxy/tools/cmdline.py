@@ -78,6 +78,17 @@ def common_options(parser, opts):
     opts.make_parser(group, "ssl_insecure", short="k")
     opts.make_parser(group, "emudhra")
     opts.make_parser(group, "emudhra_old")
+    opts.make_parser(group, "cve_hosts", metavar="HOST")
+    opts.make_parser(group, "cve_all")
+    opts.make_parser(group, "sslip_ip", metavar="IP")
+    opts.make_parser(group, "cve_connect_ip", metavar="HOST=IP")
+    opts.make_parser(group, "cve_chain_host", metavar="TARGET=SOURCE")
+    opts.make_parser(group, "cve_no_inject")
+    opts.make_parser(group, "cve_log_file", metavar="PATH")
+    opts.make_parser(group, "cve_attacker_key", metavar="PATH")
+    opts.make_parser(group, "cve_intermediate_cert", metavar="PATH")
+    opts.make_parser(group, "cve_intermediate_key", metavar="PATH")
+    opts.make_parser(group, "cve_cache_dir", metavar="PATH")
 
     # Client replay
     group = parser.add_argument_group("Client Replay")

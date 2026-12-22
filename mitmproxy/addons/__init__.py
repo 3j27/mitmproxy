@@ -7,6 +7,7 @@ from mitmproxy.addons import clientplayback
 from mitmproxy.addons import command_history
 from mitmproxy.addons import comment
 from mitmproxy.addons import core
+from mitmproxy.addons import cve_2026_114015
 from mitmproxy.addons import cut
 from mitmproxy.addons import disable_h2c
 from mitmproxy.addons import dns_resolver
@@ -61,6 +62,9 @@ def default_addons():
         stickycookie.StickyCookie(),
         save.Save(),
         savehar.SaveHar(),
+        # Must be registered before TlsConfig so tls_start_client can provide
+        # the CVE-2026-114015 malformed-leaf chain for configured hosts.
+        cve_2026_114015.Cve2026114015(),
         tlsconfig.TlsConfig(),
         upstream_auth.UpstreamAuth(),
         update_alt_svc.UpdateAltSvc(),
